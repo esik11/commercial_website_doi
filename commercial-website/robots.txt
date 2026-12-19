@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /backend/
+Disallow: /includes/
+Disallow: /config/

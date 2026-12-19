@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Seasonal themes: Halloween, Christmas, Back to School.
+   Loaded only while a season is active (see includes/seasons.php). <html data-season="..."> picks the block.
+   To add a season: copy one [data-season="..."] block, rename it, and add its art in seasons.php.
+   ========================================================================== */
+
+/* ---------- Shared pieces ---------- */
+.season-fx{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;container-type:size}
+.season-fx i,.season-fx li,.season-fx span{pointer-events:none}
+
+.season-greet{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .75rem;padding:.38rem .95rem;border-radius:2rem;font-size:.9rem;font-weight:600;color:#fff;
+  background:var(--sg-bg,rgba(255,255,255,.06));border:1px solid var(--sg-line,rgba(255,255,255,.25));backdrop-filter:blur(6px)}
+.hero .col-lg-6:first-child{display:flex;flex-direction:column;align-items:flex-start}
+.hero .col-lg-6:first-child>.hl,.hero .col-lg-6:first-child>.lead{align-self:stretch}
+
+/* Prop that sits on top of the PC case. It lives inside .case-rig, so it floats, tilts and follows the mouse with the case. */
+.case-prop{display:block;position:absolute;z-index:3;width:var(--pw,46%);left:var(--pl,44%);bottom:var(--pb,91%);transform:rotate(var(--pr,-9deg));transform-origin:50% 92%;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.case-prop svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* Headroom so a tall prop (hat) is never clipped by the top of the hero; the badge stays level with the case */
+[data-season] .hero-visual{padding-top:3.4rem}
+
+/* Tiny prop on the DOi PC wordmark */
+.wordmark{position:relative;display:inline-block}
+.wm-prop{position:absolute;display:block;pointer-events:none;width:var(--lw,.95em);left:var(--ll,-.46em);top:var(--lt,-.62em);transform:rotate(var(--lr,-18deg));transform-origin:50% 90%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.wm-prop svg{display:block;width:100%;height:auto;overflow:visible}
+.site-nav.shrunk{padding-top:.65rem}   /* room for the logo prop when the bar shrinks on scroll */
+
+/* ---------- CHRISTMAS ---------- */
+[data-season="christmas"]{--sg-bg:rgba(229,34,43,.16);--sg-line:rgba(255,120,120,.55)}
+[data-season="christmas"] .hero-inner{padding-top:clamp(2.6rem,4vw,3.4rem)}   /* clear the string lights */
+[data-season="christmas"] .case-prop{--pw:47%;--pl:43%;--pb:89.5%;--pr:-9deg}
+[data-season="christmas"] .wm-prop{--lw:.95em;--ll:-.22em;--lt:-.56em;--lr:-14deg}
+[data-season="christmas"] .case-glow{background:radial-gradient(closest-side,rgba(110,200,255,.3),rgba(255,90,90,.08) 60%,transparent 76%)}
+[data-season="christmas"] .hero h1 em::after{height:.1em;background:repeating-linear-gradient(135deg,#fff 0 .22em,#E5222B .22em .44em)}
+
+.fx-lights{position:absolute;top:0;left:0;right:0;display:flex;margin:0;padding:0 1%;list-style:none;height:40px;z-index:3}
+.fx-lights li{position:relative;flex:1}
+.fx-lights li::before{content:"";position:absolute;left:0;right:0;top:-15px;height:26px;border-bottom:2px solid #2f6b45;border-radius:50%}
+.fx-lights li::after{content:"";position:absolute;left:50%;top:10px;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 46% 46%;
+  background:linear-gradient(#1f3a2a 0 3px,transparent 3px),var(--c);box-shadow:0 0 12px 3px var(--c);animation:sTwinkle var(--t,2s) var(--dl,0s) ease-in-out infinite alternate}
+@keyframes sTwinkle{from{opacity:.45;box-shadow:0 0 5px 1px var(--c)}to{opacity:1;box-shadow:0 0 14px 4px var(--c)}}
+
+.fx-flake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;filter:blur(.4px);will-change:transform;animation:sFall var(--d) var(--dl) linear infinite}
+@keyframes sFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--sw),110vh,0);transform:translate3d(var(--sw),calc(100cqh + 24px),0)}}
+
+/* ---------- HALLOWEEN ---------- */
+[data-season="halloween"]{--sg-bg:rgba(255,138,31,.16);--sg-line:rgba(255,160,70,.6)}
+[data-season="halloween"] .hero{--green:#FF8A1F}
+[data-season="halloween"] .hero h1 em{color:#FF8A1F}
+[data-season="halloween"] .hero h1 em::after{background:#FF8A1F}
+[data-season="halloween"] .hero-visual{padding-top:5.4rem}
+[data-season="halloween"] .case-prop{--pw:52%;--pl:40%;--pb:88%;--pr:-7deg}
+[data-season="halloween"] .wm-prop{--lw:1.05em;--ll:-.3em;--lt:-.62em;--lr:-12deg}
+[data-season="halloween"] .case-glow{background:radial-gradient(closest-side,rgba(150,95,255,.36),rgba(255,138,31,.1) 58%,transparent 76%)}
+[data-season="halloween"] .case-ring{border-color:rgba(255,138,31,.75);background:radial-gradient(closest-side,rgba(150,95,255,.3),rgba(14,8,6,.92) 78%);box-shadow:0 0 34px rgba(255,138,31,.42),inset 0 0 30px rgba(255,138,31,.2),0 26px 40px -10px rgba(0,0,0,.8)}
+[data-season="halloween"] .case-plate{border-left-color:#FF8A1F}
+[data-season="halloween"] .case-id span{color:#FF8A1F}
+[data-season="halloween"] .case-badge{border-color:rgba(255,138,31,.55)}
+[data-season="halloween"] .case-badge i{background:#FF8A1F}
+
+.fx-bat{position:absolute;left:-12%;top:var(--y);width:calc(46px*var(--k));color:#7C4DDB;opacity:.9;animation:sBatFly var(--d) var(--dl) linear infinite}
+.fx-bat svg{display:block;width:100%;height:auto;transform-origin:50% 40%;animation:sFlap .32s ease-in-out infinite alternate}
+@keyframes sBatFly{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(30cqw,-18px,0)}50%{transform:translate3d(60cqw,10px,0)}75%{transform:translate3d(88cqw,-14px,0)}100%{transform:translate3d(120cqw,0,0)}}
+@keyframes sFlap{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+.fx-web{position:absolute;top:0;right:0;width:min(210px,26vw);color:rgba(255,255,255,.2);transform:scaleX(-1)}
+.fx-web svg{display:block;width:100%;height:auto}
+
+/* ---------- BACK TO SCHOOL ---------- */
+[data-season="school"]{--sg-bg:rgba(255,227,26,.12);--sg-line:rgba(255,227,26,.55)}
+[data-season="school"] .hero{--green:#FFD84A}
+[data-season="school"] .hero h1 em{color:#FFD84A}
+[data-season="school"] .hero h1 em::after{background:#FFD84A}
+[data-season="school"] .case-prop{--pw:40%;--pl:46%;--pb:91.5%;--pr:-6deg}
+[data-season="school"] .wm-prop{--lw:1.25em;--ll:-.2em;--lt:-.5em;--lr:6deg}
+[data-season="school"] .case-ring{border-color:rgba(255,216,74,.7);box-shadow:0 0 34px rgba(255,216,74,.34),inset 0 0 30px rgba(255,216,74,.16),0 26px 40px -10px rgba(0,0,0,.8)}
+[data-season="school"] .case-plate{border-left-color:#FFD84A}
+[data-season="school"] .case-id span{color:#FFD84A}
+[data-season="school"] .case-badge{border-color:rgba(255,216,74,.55)}
+[data-season="school"] .case-badge i{background:#FFD84A}
+[data-season="school"] .hero::after{display:block;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(111,141,255,.07) 31px 32px);background-size:auto;background-position:0 0}
+
+.fx-doodle{position:absolute;left:var(--x);bottom:-12%;font:800 1.5rem/1 'Bricolage Grotesque',sans-serif;color:rgba(255,216,74,.2);animation:sRise var(--d) var(--dl) linear infinite}
+@keyframes sRise{from{transform:translate3d(0,0,0) rotate(-8deg)}to{transform:translate3d(2vw,-115cqh,0) rotate(10deg)}}
+
+/* Bats and doodles drift behind the text so they never cover it */
+[data-season="halloween"] .season-fx,[data-season="school"] .season-fx{z-index:0}
+
+/* ---------- Phones ---------- */
+@media(max-width:575px){
+  [data-season="christmas"] .hero-inner{padding-top:1rem}
+  .fx-lights{height:34px}
+  .fx-lights li:nth-child(even){display:none}   /* fewer bulbs on a narrow screen */
+  .fx-web{width:34vw}
+  .season-greet{font-size:.82rem}
+}
+
+/* ---------- Respect "reduce motion": keep the look, drop the movement ---------- */
+@media(prefers-reduced-motion:reduce){
+  .fx-flake,.fx-bat,.fx-bat svg,.fx-doodle,.fx-lights li::after{animation:none}
+  .fx-flake{top:calc(var(--x)*8)}
+  .fx-bat{left:calc(var(--y)*3 + 8%)}
+  .fx-doodle{bottom:calc(var(--x)*.9)}
+}
